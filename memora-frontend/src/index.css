@@ -1,53 +1,37 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-:root {
-  font-family: 'Inter', system-ui, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color-scheme: dark;
-  color: #ffffff;
-  background-color: #000000;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
+/* Custom scrollbar styling */
 * {
-  box-sizing: border-box;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #374151 #1f2937; /* Firefox */
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: #000000;
-  overflow-x: hidden;
+*::-webkit-scrollbar {
+  width: 8px; /* WebKit */
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+*::-webkit-scrollbar-track {
+  background: #1f2937;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+*::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
 }
 
-::-webkit-scrollbar-track {
-  background: #000;
+*::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 3px;
+html, body {
+  overflow-x: hidden; /* Only hide horizontal scroll */
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
+/* Hide scrollbars but keep scrolling functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
 }
